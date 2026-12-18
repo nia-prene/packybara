@@ -2,10 +2,7 @@
 
 A speed-packing puzzle game built in Godot 4. Your adventuring party is heading out, and everything has to fit in the box. Drag, rotate and swap oddly shaped items from two staging areas into the center inventory before the timer runs out. Every round, the box gets bigger.
 
-<!-- TODO: replace with a GIF of one full round (10–15 s, under 10 MB) -->
-![Gameplay](docs/gameplay.gif)
-
-**[▶ Play on itch.io](https://grebbeez.itch.io/TODO)** · Godot 4.7 · GDScript · Windows · Keyboard, mouse or gamepad
+**[▶ Play on itch.io](https://grebbeez.itch.io/packybara)** · Godot 4.7 · GDScript · Windows · Keyboard, mouse or gamepad
 
 ---
 
@@ -49,10 +46,9 @@ Endless mode and the tutorial are both small state machines: an enum mapped to a
 
 ## What I'd do differently
 
-<!-- TODO: edit these into your own words, or replace with your own -->
-- `fill_inventory()` tries each rotation with a four-level nested `if`. It should be a loop over rotations.
-- `scatter_items()` retries with a full reshuffle until every piece fits. There's no retry limit, so a bad layout could stall a frame. I'd add a cap and a fallback.
-- `load_items()` lists every item path by hand. Scanning `items/` with `DirAccess` would let new items appear automatically.
+- `fill_inventory()`should be a loop instead of trying every rotation.
+- `scatter_items()` retries with a full reshuffle until every piece fits. There's no retry limit, so a bad layout could stall a frame. I'd add a limit and a retry.
+- `load_items()` lists every item path by hand, populating dynamically was proving too difficult for a game jab due to how Godot handles directory access.
 
 ## Running it
 
@@ -74,7 +70,9 @@ theme/      UI theme and pixel fonts
 
 ## Credits
 
-Design, programming, art and music by Avery Grey. <!-- TODO: correct if anyone else contributed -->
-Fonts: PixeloidSans, rainyhearts, tinypixel. <!-- TODO: add each font's author/license -->
+Design, programming by Avery Grey
+Art by Enzi Issumatek
+Sound by Alex Connely
+Fonts: PixeloidSans, rainyhearts, tinypixel.
 
 Code is MIT licensed (see `LICENSE`). Art, music and fonts are not covered by that license.
