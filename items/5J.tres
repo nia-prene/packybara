@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://bapkcq1iipdgs"]
+
+[ext_resource type="Texture2D" uid="uid://eb46nwaj1wwu" path="res://icons/5J.png" id="1_dpt8o"]
+[ext_resource type="Script" uid="uid://bsypdhs8gk8ay" path="res://scripts/item_data.gd" id="1_m1516"]
+
+[resource]
+script = ExtResource("1_m1516")
+icon = ExtResource("1_dpt8o")
+metadata/_custom_type_script = "uid://bsypdhs8gk8ay"

@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://b8qd6g2qwjql5"]
+
+[ext_resource type="Script" uid="uid://cte7mds0pqijr" path="res://scripts/inventory_grid_ui.gd" id="1_pohso"]
+
+[node name="Inventory" type="Control" unique_id=307572798]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BriefcaseGridUI" type="Control" parent="." unique_id=132840813]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_pohso")
+metadata/_custom_type_script = "uid://cte7mds0pqijr"
+
+[node name="BriefcaseGridUI2" type="Control" parent="." unique_id=1329727360]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_pohso")
+metadata/_custom_type_script = "uid://cte7mds0pqijr"

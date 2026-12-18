@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://canshaa84g3st"]
+
+[ext_resource type="Script" uid="uid://b5qcgbmg80bye" path="res://scripts/game_controller.gd" id="1_qtg6w"]
+[ext_resource type="Script" uid="uid://bqei2uncdsojl" path="res://scripts/inventory_drag_controller.gd" id="3_kredl"]
+[ext_resource type="AudioStream" uid="uid://dkvajjefyaa8o" path="res://sfx/ui.wav" id="4_j76ji"]
+[ext_resource type="AudioStream" uid="uid://df3usehs14xc" path="res://sfx/rotate.wav" id="5_oy6oc"]
+[ext_resource type="AudioStream" uid="uid://b00v3u2f8f4q1" path="res://sfx/pick_up.wav" id="6_twqac"]
+[ext_resource type="AudioStream" uid="uid://dgxajcm6c8yyp" path="res://sfx/place.wav" id="7_25rj4"]
+[ext_resource type="Script" uid="uid://cte7mds0pqijr" path="res://scripts/inventory_grid_ui.gd" id="9_wf0ff"]
+[ext_resource type="Script" uid="uid://dtyt23irue8m6" path="res://scripts/drag_preview_layer.gd" id="10_vi7lc"]
+
+[node name="GameController" type="CenterContainer" unique_id=837708462]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_qtg6w")
+
+[node name="InventoryController" type="HBoxContainer" parent="." unique_id=1169382567]
+layout_mode = 2
+theme_override_constants/separation = 0
+alignment = 1
+script = ExtResource("3_kredl")
+ui_sfx = ExtResource("4_j76ji")
+rotate_sfx = ExtResource("5_oy6oc")
+pickup_sfx = ExtResource("6_twqac")
+place_sfx = ExtResource("7_25rj4")
+
+[node name="WorkingSpaceLeftGridUI" type="Control" parent="InventoryController" unique_id=703413667]
+layout_mode = 2
+script = ExtResource("9_wf0ff")
+grid_width = 6
+grid_height = 5
+metadata/_custom_type_script = "uid://cte7mds0pqijr"
+
+[node name="PlayerInventory" type="Control" parent="InventoryController" unique_id=2006374442]
+layout_mode = 2
+script = ExtResource("9_wf0ff")
+grid_width = 8
+grid_height = 5
+grid_color = Color(0, 0, 0, 0.3647059)
+background_color = Color(0.3, 0.18110001, 0.054000005, 1)
+outline_color = Color(0, 0, 0, 1)
+
+[node name="WorkingSpaceRightGridUI" type="Control" parent="InventoryController" unique_id=140903905]
+layout_mode = 2
+script = ExtResource("9_wf0ff")
+grid_width = 6
+grid_height = 5
+metadata/_custom_type_script = "uid://cte7mds0pqijr"
+
+[node name="DragCanvasLayer" type="CanvasLayer" parent="InventoryController" unique_id=41554920]
+
+[node name="DragPreviewLayer" type="Control" parent="InventoryController/DragCanvasLayer" unique_id=1340622270]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("10_vi7lc")
+
+[node name="SoundEffectPlayer" type="AudioStreamPlayer" parent="InventoryController" unique_id=203473559]
+volume_db = -15.0
+
+[node name="ChimePlayer" type="AudioStreamPlayer" parent="." unique_id=698478373]
+
+[connection signal="on_inventory_update" from="InventoryController/WorkingSpaceLeftGridUI" to="InventoryController" method="_on_cell_change"]
+[connection signal="on_inventory_update" from="InventoryController/PlayerInventory" to="InventoryController" method="_on_cell_change"]
+[connection signal="on_inventory_update" from="InventoryController/WorkingSpaceRightGridUI" to="InventoryController" method="_on_cell_change"]

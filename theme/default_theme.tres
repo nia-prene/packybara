@@ -1,0 +1,11 @@
+[gd_resource type="Theme" format=3 uid="uid://0wxg3oti6hvv"]
+
+[ext_resource type="FontFile" uid="uid://de8ynbcalxtfb" path="res://theme/rainyhearts.ttf" id="1_ag65a"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ni34w"]
+
+[resource]
+default_font = ExtResource("1_ag65a")
+HBoxContainer/constants/separation = 0
+PanelContainer/styles/panel = SubResource("StyleBoxEmpty_ni34w")
+VBoxContainer/constants/separation = 0
